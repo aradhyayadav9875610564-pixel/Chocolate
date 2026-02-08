@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Chocolate Day 🍫</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Perriweather:wght@300;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at top, #6b3e26, #1b0f0a 75%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+  color:#f5e6d3;
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.15));
+  backdrop-filter: blur(14px);
+  border-radius:28px;
+  padding:42px 30px;
+  width:390px;
+  text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,0.7);
+  animation:fadeUp 1.4s ease;
+}
+
+.choco{
+  font-size:4rem;
+  margin-bottom:18px;
+  animation:melt 3s ease-in-out infinite;
+}
+
+h1{
+  font-family:'Perriweather', serif;
+  font-size:2.1rem;
+  margin-bottom:22px;
+  color:#ffd7a8;
+}
+
+.slide{
+  display:none;
+  font-size:1.08rem;
+  line-height:1.95;
+  opacity:0;
+  animation:fadeIn 0.9s ease forwards;
+}
+
+.slide.active{
+  display:block;
+}
+
+.controls{
+  margin-top:26px;
+}
+
+button{
+  background: linear-gradient(180deg, #8b5a2b, #5a2d0c);
+  border:none;
+  color:#fff;
+  padding:10px 20px;
+  border-radius:24px;
+  margin:6px;
+  cursor:pointer;
+  font-size:0.95rem;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background: linear-gradient(180deg, #a66b38, #6b3e26);
+}
+
+.signature{
+  margin-top:20px;
+  font-style:italic;
+  opacity:0.9;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+@keyframes melt{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(10px);}
+}
+
+/* floating chocolates */
+.choc{
+  position:absolute;
+  bottom:-30px;
+  font-size:18px;
+  animation:floatUp linear infinite;
+  opacity:0.8;
+}
+
+@keyframes floatUp{
+  to{
+    transform:translateY(-120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="choco">🍫</div>
+  <h1>Happy Chocolate Day</h1>
+
+  <!-- SLIDES -->
+  <div class="slide active">
+    Aaj Chocolate Day hai 🤎<br>
+    aur tum meri favourite ho.
+  </div>
+
+  <div class="slide">
+    Jaise chocolate bina sweetness ke adhuri hoti hai,<br>
+    waise hi meri zindagi tumhare bina.
+  </div>
+
+  <div class="slide">
+    Thodi si sweet,<br>
+    thodi si intense,<br>
+    bilkul tumhari tarah 🍫✨
+  </div>
+
+  <div class="slide">
+    Har chocolate ki tarah,<br>
+    tumhe bhi main dheere-dheere enjoy karna chahta sakte.
+  </div>
+
+  <div class="slide">
+    Is Chocolate Day par,<br>
+    saari chocolates tumhari 🤎 bas mai de nhi sakta 🥺
+  </div>
+
+  <div class="slide">
+    Aur mera dil bhi…<br>
+    sirf tumhare liye 🍫❤️
+  </div>
+
+  <div class="controls">
+    <button onclick="prevSlide()">← Prev</button>
+    <button onclick="nextSlide()">Next →</button>
+  </div>
+
+  <div class="signature">
+    — Yours, always
+  </div>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index){
+  slides.forEach(s => s.classList.remove("active"));
+  slides[index].classList.add("active");
+}
+
+function nextSlide(){
+  if(current < slides.length - 1){
+    current++;
+    showSlide(current);
+  }
+}
+
+function prevSlide(){
+  if(current > 0){
+    current--;
+    showSlide(current);
+  }
+}
+
+/* floating chocolates */
+const chocolates = ["🍫","🍩","🤎"];
+for(let i=0;i<22;i++){
+  let c=document.createElement("div");
+  c.className="choc";
+  c.innerText=chocolates[Math.floor(Math.random()*chocolates.length)];
+  c.style.left=Math.random()*100+"vw";
+  c.style.animationDuration=6+Math.random()*5+"s";
+  c.style.fontSize=14+Math.random()*20+"px";
+  document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
